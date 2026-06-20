@@ -1,0 +1,19 @@
+{
+  "name": "audio-streaming",
+  "version": "1.0.0",
+  "description": "Audio streaming application",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "dev": "nodemon src/main.js",
+    "test": "jest"
+  },
+  "keywords": ["audio", "streaming"],
+  "author": "eshikarawat",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "nodemon": "^3.1.0",
+    "jest": "^29.7.0"
+  }
+}

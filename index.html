@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Med-Stream · Physiological Audio Pipeline</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="badge">MED-STREAM v1.0</span>
+        <div class="header-titles">
+          <h1>Physiological Audio Pipeline Simulator</h1>
+          <p class="subtitle">Digital Stethoscope · Real-time chunk scheduling via Web Audio API</p>
+        </div>
+      </div>
+      <div class="controls">
+        <label class="toggle">
+            Volume
+            <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1" />
+        </label>
+        <label class="jitter-label">
+          <input type="checkbox" id="jitterEnabled">
+          <span class="jitter-text">Network Jitter <span class="jitter-range">(+20–120 ms)</span></span>
+        </label>
+        <button id="startStopBtn" class="btn-start">START</button>
+      </div>
+    </header>
+
+    <!-- Stats grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">STREAM STATUS</div>
+        <div class="stat-value status-idle" id="streamStatus">IDLE</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">CHUNKS RECEIVED</div>
+        <div class="stat-value" id="chunksReceived">0</div>
+        <div class="stat-sub">100 ms / chunk</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">JITTER BUFFER</div>
+        <div class="stat-value" id="bufferLevel">0 chunks</div>
+        <div class="buffer-track">
+          <div class="buffer-fill" id="bufferFill"></div>
+        </div>
+        <div class="stat-sub">prebuffer: 3 chunks</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">UNDERRUNS</div>
+        <div class="stat-value" id="underrunCount">0</div>
+        <div class="stat-sub">silence insertions</div>
+      </div>
+    </div>
+
+    <!-- Architecture callout -->
+    <div class="arch-bar">
+      <span class="arch-node src-node">AudioSource</span>
+      <span class="arch-arrow">── onChunk(chunk) ──▶</span>
+      <span class="arch-node player-node">StreamingPlayer</span>
+      <span class="arch-arrow">──▶</span>
+      <span class="arch-node out-node">AudioContext.destination</span>
+    </div>
+
+    <!-- Event log -->
+    <div class="log-panel">
+      <div class="log-header">
+        <span>EVENT LOG</span>
+        <span class="log-hint">newest first</span>
+      </div>
+      <div class="event-log" id="eventLog">
+        <div class="log-entry log-placeholder">
+          <span class="log-ts">--:--:--.---</span>
+          <span class="log-msg">Waiting for stream start…</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="src/audioSource.js"></script>
+  <script src="src/streamingSource.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
