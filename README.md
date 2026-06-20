@@ -4,6 +4,52 @@ A vanilla-JS, zero-dependency web app that simulates the real-time audio pipelin
 
 ---
 
+## How to run
+
+**Option 1 — just open the file (simplest)**
+
+```
+double-click index.html
+```
+
+Works in Firefox. Chrome and Safari block `fetch()` on `file://` URLs by default (CORS restriction), so the audio file won't load.
+
+**Option 2 — local HTTP server (recommended for Chrome/Safari)**
+
+Any static file server works. Pick whichever you have:
+
+```bash
+# Python 3 (built into macOS / most Linux)
+python3 -m http.server 8080
+
+# Node.js (npx, no install needed)
+npx serve .
+
+# Node.js http-server
+npx http-server -p 8080
+```
+
+Then open `http://localhost:8080` in your browser.
+
+**Using the app**
+
+1. Toggle **Network Jitter** on or off before starting (locked during playback).
+2. Adjust the **Volume** slider as needed.
+3. Click **START** — the status moves from `BUFFERING` (filling the 3-chunk jitter buffer) to `STREAMING` once playback begins.
+4. Watch the **Jitter Buffer** bar and **Event Log** in real time. With jitter on, occasional `UNDERRUN` events will appear as chunks arrive too late.
+5. Click **STOP** to tear down the stream and reset.
+
+**Browser support**
+
+| Browser | Works via `file://` | Works via `localhost` |
+|---|---|---|
+| Firefox | Yes | Yes |
+| Chrome | No (fetch blocked) | Yes |
+| Safari | No (fetch blocked) | Yes |
+| Edge | No (fetch blocked) | Yes |
+
+---
+
 ## Architecture
 
 ```
